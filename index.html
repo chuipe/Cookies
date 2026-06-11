@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- Meta tags para codificação e viewport responsivo -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porsche Cayenne Clicker</title>
+  <!-- Arquivo CSS externo com estilos e temas -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<!-- Body com tema padrão claro, controlado por data-theme -->
+<body data-theme="light">
+  <div class="page-shell">
+    <header class="hero">
+      <!-- Seção de título e descrição do jogo -->
+      <div>
+        <h1>Porsche Cayenne S Clicker</h1>
+        <p>Entre no cockpit, acelere no asfalto e use pontos para aperfeiçoar sua Cayenne S com upgrades de pista.</p>
+      </div>
+      <!-- Grupo de botões: tema e reset -->
+      <div class="hero-buttons">
+        <button id="theme-toggle" class="theme-button" aria-label="Alternar tema">Tema escuro</button>
+        <button id="reset-button" class="reset-button" aria-label="Resetar jogo">Resetar</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Seção principal com estatísticas e botões de ação -->
+      <section class="card status-card">
+        <!-- Grid de 4 estatísticas: Pontos, Por clique, Nitro, Velocidade -->
+        <div class="stats-grid">
+          <div>
+            <strong>Pontos</strong>
+            <span id="points">0</span>
+          </div>
+          <div>
+            <strong>Por clique</strong>
+            <span id="per-click">1</span>
+          </div>
+          <div>
+            <strong>Nitro</strong>
+            <span id="nitro">0</span>
+          </div>
+          <div>
+            <strong>Velocidade</strong>
+            <span id="speed">0 km/h</span>
+          </div>
+        </div>
+        <!-- Grupo de botões: acelerar e usar nitro -->
+        <div class="button-group">
+          <button id="click-button" class="action-button big-button">Acelerar Cayenne S</button>
+          <button id="use-nitro-button" class="use-nitro-button" disabled>Usar Nitro</button>
+        </div>
+        <!-- Botão para carregar nitro até o máximo -->
+        <div class="button-group">
+          <button id="nitro-button" class="nitro-button">Carregar Nitro</button>
+        </div>
+
+      </section>
+
+      <section class="card upgrades-card">
+        <h2>Upgrades</h2>
+        <!-- Lista de 6 upgrades disponíveis para melhorar o desempenho -->
+        <div class="upgrade-list">
+          <!-- Upgrade 1: Pneus esportivos - aumenta pontos por clique -->
+          <button data-id="tire" class="upgrade-button">
+            <div>
+              Pneus esportivos<br>
+              <small>+1 por clique</small>
+            </div>
+            <div class="upgrade-meta">
+              <span class="level">Nível 0</span>
+              <span class="price">20 pts</span>
+            </div>
+          </button>
+          <!-- Upgrade 2: Motor turbo - aumenta significativamente pontos por clique -->
+          <button data-id="engine" class="upgrade-button">
+            <div>
+              Motor turbo<br>
+              <small>+3 por clique</small>
+            </div>
+            <div class="upgrade-meta">
+              <span class="level">Nível 0</span>
+              <span class="price">80 pts</span>
+            </div>
+          </button>
+          <!-- Upgrade 3: Aerofólio - aumenta velocidade máxima -->
+          <button data-id="spoiler" class="upgrade-button">
+            <div>
+              Aerofólio<br>
+              <small>+15 km/h</small>
+            </div>
+            <div class="upgrade-meta">
+              <span class="level">Nível 0</span>
+              <span class="price">100 pts</span>
+            </div>
+          </button>
+          <!-- Upgrade 4: Suspensão esportiva - aumenta velocidade máxima -->
+          <button data-id="suspension" class="upgrade-button">
+            <div>
+              Suspensão esportiva<br>
+              <small>+12 km/h</small>
+            </div>
+            <div class="upgrade-meta">
+              <span class="level">Nível 0</span>
+              <span class="price">120 pts</span>
+            </div>
+          </button>
+          <!-- Upgrade 5: Câmbio automático - aumenta moderadamente pontos por clique -->
+          <button data-id="transmission" class="upgrade-button">
+            <div>
+              Câmbio automático<br>
+              <small>+1.5 por clique</small>
+            </div>
+            <div class="upgrade-meta">
+              <span class="level">Nível 0</span>
+              <span class="price">90 pts</span>
+            </div>
+          </button>
+          <!-- Upgrade 6: Nitro - aumenta a quantidade máxima de nitro disponível -->
+          <button data-id="nitro" class="upgrade-button">
+            <div>
+              Nitro<br>
+              <small>Ganha +10 nitro</small>
+            </div>
+            <div class="upgrade-meta">
+              <span class="level">Nível 0</span>
+              <span class="price">150 pts</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Seção de informações sobre o jogo e uso de cookies -->
+      <section class="card story-card">
+        <h2>Pista e garagem</h2>
+        <p>Cada clique é uma arrancada no circuito. Com pontos, ajuste a Cayenne, ganhe Nitro e sinta a evolução do SUV de corrida.</p>
+        <ul>
+          <li>Cookies guardam seus pontos, níveis e tema.</li>
+          <li>O jogo volta com estilo e progresso no próximo acesso.</li>
+          <li>Ganhe upgrades e suba no pódio virtual do seu garage clicker.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Rodapé com créditos -->
+    <footer>
+      <p>Jogo clicker inspirado na Porsche Cayenne. Feito para acelerar e aprender com cookies.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

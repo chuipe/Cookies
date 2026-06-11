@@ -1,0 +1,396 @@
+/* ===== VARIÁVEIS DE CORES TEMA CLARO ===== */
+body[data-theme="light"] {
+  --bg: #f3f4f6;
+  --bg-gradient: radial-gradient(circle at top, rgba(248, 113, 113, 0.16), transparent 28%), #f3f4f6;
+  --surface: #ffffff;
+  --surface-soft: rgba(226, 232, 240, 0.96);
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #b91c1c;
+  --accent-strong: #991b1b;
+  --border: rgba(148, 163, 184, 0.28);
+  --shadow: rgba(15, 23, 42, 0.12);
+}
+
+/* ===== VARIÁVEIS DE CORES TEMA ESCURO ===== */
+body[data-theme="dark"] {
+  --bg: #08090f;
+  --bg-gradient: radial-gradient(circle at top, rgba(34, 211, 238, 0.16), transparent 28%), #08090f;
+  --surface: #0b1120;
+  --surface-soft: rgba(15, 23, 42, 0.92);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #f97316;
+  --accent-strong: #ea580c;
+  --border: rgba(56, 189, 248, 0.18);
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+/* ===== RESET E BOX-SIZING ===== */
+* {
+  box-sizing: border-box;
+}
+
+/* ===== ESTILOS GLOBAIS DO BODY ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.page-shell {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+/* ===== HEADER COM TITULO E BOTÕES ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 30px 80px var(--shadow);
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent 40%);
+  pointer-events: none;
+}
+
+/* ===== POSICIONAMENTO DE ELEMENTOS NO HERO ===== */
+.hero > div,
+.hero .hero-buttons,
+.hero button {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== CONTAINER DE BOTÕES ===== */
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ===== TÍTULOS DO HEADER ===== */
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 2.6vw, 3rem);
+  line-height: 1.05;
+}
+
+/* ===== DESCRIÇÃO DO JOGO ===== */
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+/* ===== BOTÕES DE TEMA E AÇÃO ===== */
+.theme-button,
+.action-button {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 24px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== HOVER E ATIVA DE BOTÕES ===== */
+.theme-button:hover,
+.action-button:hover {
+  transform: translateY(-1px);
+  background: var(--accent-strong);
+}
+
+/* ===== BOTÃO DE AÇÃO GRANDE ===== */
+.action-button {
+  letter-spacing: 0.02em;
+}
+
+.action-button:active {
+  transform: translateY(0);
+}
+
+/* ===== BOTÃO DE RESET ===== */
+.reset-button {
+  border: none;
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.reset-button:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== BOTÃO DE CARREGAR NITRO ===== */
+.nitro-button {
+  border: none;
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+}
+
+.nitro-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #059669, #047857);
+}
+
+.nitro-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== BOTÃO DE USAR NITRO (BÔNUS) ===== */
+.use-nitro-button {
+  border: none;
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  color: #fff;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 16px rgba(245, 158, 11, 0.35);
+}
+
+.use-nitro-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #ec4899, #dc2626);
+  box-shadow: 0 12px 24px rgba(245, 158, 11, 0.5);
+}
+
+.use-nitro-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== AREA PRINCIPAL COM SECTIONS ===== */
+/* Container para todas as seções de cards */
+main {
+  margin-top: 28px;
+  display: grid;
+  gap: 22px;
+}
+
+/* ===== CARDS GENÉRICOS ===== */
+/* Estilo base para todos os cards (status, upgrades, story) */
+.card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 18px 50px var(--shadow);
+}
+
+/* Títulos dos cards com sublinhado colorido */
+.card h2 {
+  margin: 0 0 18px;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+/* ===== SEÇÃO DE STATUS (PONTOS, NITRO, VELOCIDADE) ===== */
+/* Grid 2x2 para exibir 4 estatísticas principais */
+.status-card .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+/* Cada caixa de estatística com gradiente sutil */
+.status-card .stats-grid div {
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+  padding: 22px 18px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
+}
+
+/* Label de cada estatística (ex: "Pontos", "Por clique") */
+.status-card .stats-grid strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+/* Valor da estatística em grande destaque */
+.status-card .stats-grid span {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ===== BOTÕES GRANDES ===== */
+/* Botões de ação que ocupam toda a largura */
+.big-button {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 1.15rem;
+}
+
+/* ===== CONTAINER DE BOTÕES NA SEÇÃO STATUS ===== */
+/* Agrupa botões de clique e nitro em layout 2fr 1fr */
+.status-card .button-group {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* ===== SEÇÃO DE UPGRADES ===== */
+/* Lista de botões de upgrade em coluna */
+.upgrade-list {
+  display: grid;
+  gap: 14px;
+}
+
+/* ===== BOTÕES DE UPGRADE ===== */
+/* Cada botão mostra nome e preço/nível do upgrade */
+.upgrade-button {
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hover do botão: realça e levanta */
+.upgrade-button:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--accent);
+}
+
+/* Descrição do bônus do upgrade */
+.upgrade-button small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ===== INFORMAÇÕES DE UPGRADE (NÍVEL E PREÇO) ===== */
+/* Container para nível e preço alinhado à direita */
+.upgrade-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 92px;
+}
+
+/* ===== NÍVEL DO UPGRADE ===== */
+/* Texto mostrando nível atual/máximo (ex: "Nível 5/50") */
+.upgrade-meta .level {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ===== PREÇO DO UPGRADE ===== */
+/* Custo em pontos do upgrade (aumenta exponencialmente com nível) */
+.upgrade-button .price {
+  font-size: 0.95rem;
+  color: var(--muted);
+  min-width: 80px;
+  text-align: right;
+}
+
+/* ===== SEÇÃO DE HISTÓRIA/DESCRIÇÃO ===== */
+/* Texto e lista sobre o jogo e cookies */
+.story-card p,
+.story-card ul {
+  color: var(--muted);
+}
+
+/* Ajusta espaçamento e indentação da lista */
+.story-card ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+/* Espaço entre itens da lista */
+.story-card li {
+  margin-bottom: 10px;
+}
+
+/* ===== SUBLINHADO DOS TÍTULOS ===== */
+/* Linha colorida decorativa abaixo de cada h2 */
+.card h2 {
+  position: relative;
+}
+
+.card h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 64px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+/* ===== FOOTER ===== */
+/* Rodapé com créditos e informações */
+footer {
+  margin-top: 28px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ===== DESIGN RESPONSIVO ===== */
+/* Ajustes para telas menores (mobile, tablet) */
+@media (max-width: 720px) {
+  /* Hero em coluna em vez de linha */
+  .hero {
+    flex-direction: column;
+  }
+
+  /* Stats em coluna única em vez de 2 colunas */
+  .status-card .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
